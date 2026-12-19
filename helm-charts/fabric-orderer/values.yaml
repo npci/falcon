@@ -45,6 +45,12 @@ livenessProbe:
 #   - name: orderer0
 #     identity_name: orderer0-orderer
 #     identity_secret: orderer0ordererSamplePassword
+#     # Alternatively, read the identity secret from an existing Kubernetes
+#     # Secret (created manually or via External Secrets Operator / Vault).
+#     # The Secret must contain the key "identity_secret". When this is set,
+#     # identity_secret above can be omitted and no plaintext password is
+#     # rendered into the workload spec.
+#     # identity_secret_existing_secret: orderer0-identity-secret
 #   - name: orderer1
 #     identity_name: orderer1-orderer
 #     identity_secret: orderer1ordererSamplePassword

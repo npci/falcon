@@ -64,6 +64,7 @@ The following table lists the configurable parameters of the Fabric-peer chart a
 | `peers.[].name` | The name of the peer | `peer[n]` |
 | `peers.[].identity_name` | The identity of peer | `""` |
 | `peers.[].identity_secret` | The identity password of peer | `""` |
+| `peers.[].identity_secret_existing_secret` | Name of an existing Kubernetes Secret containing the peer identity password under the key `identity_secret`. When set, `identity_secret` can be omitted | `""` |
 | `peers.[].additionalLabels` | The identity password of peer | `""` |
 | `peers.[].require_certs_dir_persistence` | `true` for enabling PVC support for the `fabric_base_dir` | `""` |
 | `peers.[].ingressEnabled` | `true` to enable ingress for peer | default `global.ingressEnabled` |
