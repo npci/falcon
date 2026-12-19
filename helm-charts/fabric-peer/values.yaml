@@ -12,6 +12,12 @@ fullnameOverride: ""
 #   - name: peer0
 #     identity_name: peer0-org
 #     identity_secret: peer0orgSamplePassword
+#     # Alternatively, read the identity secret from an existing Kubernetes
+#     # Secret (created manually or via External Secrets Operator / Vault).
+#     # The Secret must contain the key "identity_secret". When this is set,
+#     # identity_secret above can be omitted and no plaintext password is
+#     # rendered into the workload spec.
+#     # identity_secret_existing_secret: peer0-identity-secret
 #     couchUseExistingPvcPrefix: couch-pvc # If you want to use an existing pvc for Couch. A pvc must exists with name couch-pvc-peer0-org-0
 #     peerUseExistingPvcPrefix: peer-pvc # If you want to use an existing pvc for Peer. A pvc must exists with name peer-pvc-peer0-org-0
 #     dindUseExistingPvcPrefix: dind-pvc # If you want to use an existing pvc for Dind. A pvc must exists with name dind-pvc-peer0-org1-0
