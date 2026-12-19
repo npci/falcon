@@ -58,7 +58,15 @@ spec:
           imagePullPolicy: {{ $.Values.global.imagePullPolicy  | default "Always" }}
           command: ["/bin/sh","-c"]
           args:
-           - /scripts/enroll.sh {{ $IcaEndPoint }} {{ $TlsCaEndpoint }} {{ .identity_name }} {{ .identity_secret }} {{ $IcaTlsCertFile }} {{ $TlsCaTlsCertFile }}
+           - /scripts/enroll.sh {{ $IcaEndPoint }} {{ $TlsCaEndpoint }} {{ .identity_name }} {{ if .identity_secret_existing_secret }}"$IDENTITY_SECRET"{{ else }}{{ .identity_secret }}{{ end }} {{ $IcaTlsCertFile }} {{ $TlsCaTlsCertFile }}
+          {{- if .identity_secret_existing_secret }}
+          env:
+            - name: IDENTITY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .identity_secret_existing_secret }}
+                  key: identity_secret
+          {{- end }}
           volumeMounts:
            - name: cert-peer
              mountPath: {{ $.Values.fabric_base_dir }}
