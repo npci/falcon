@@ -57,7 +57,15 @@ spec:
           imagePullPolicy: {{ $.Values.global.image.pullPolicy }}
           command: ["/bin/sh","-c"]
           args:
-           - /scripts/enroll.sh {{ $IcaEndpoint }} {{ .identity_name }} {{ .identity_secret }} {{ $.Values.ica_tls_cert_file }}
+           - /scripts/enroll.sh {{ $IcaEndpoint }} {{ .identity_name }} {{ if .identity_secret_existing_secret }}"$IDENTITY_SECRET"{{ else }}{{ .identity_secret }}{{ end }} {{ $.Values.ica_tls_cert_file }}
+          {{- if .identity_secret_existing_secret }}
+          env:
+            - name: IDENTITY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .identity_secret_existing_secret }}
+                  key: identity_secret
+          {{- end }}
           volumeMounts:
            - name: common
              subPath: functions.sh
